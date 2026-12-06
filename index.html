@@ -212,5 +212,228 @@ footer{
   <p style="margin-top:10px">PRIVATE CONNECTIONS. REAL CONVERSATIONS.</p>
 </footer>
 
+<!-- Supabase Connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://ptzludhfvwhldpcewzfn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_trbTVPK8hNVCz_oYhTYjMg_rNvCJ2MD";
+<!-- Supabase Connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://ptzludhfvwhldpcewzfn.supabase.co";
+const SUPABASE_KEY = "APNI_PUBLISHABLE_KEY_YAHAN_DALO";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// LOGIN
+const loginSection = document.querySelector("#login");
+const loginInputs = loginSection.querySelectorAll("input");
+const loginButton = loginSection.querySelector("button");
+
+loginButton.onclick = async () => {
+  const email = loginInputs[0].value.trim();
+  const password = loginInputs[1].value;
+
+  if (!email || !password) {
+    alert("Enter email and password");
+    return;
+  }
+
+  loginButton.disabled = true;
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  loginButton.disabled = false;
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert("Welcome to Zenvyra!");
+  console.log("Logged in:", data.user.id);
+};
+
+// SIGNUP
+const signupSection = document.querySelector("#signup");
+const signupInputs = signupSection.querySelectorAll("input");
+const signupButton = signupSection.querySelector("button");
+
+signupButton.onclick = async () => {
+  const username = signupInputs[0].value.trim();
+  const email = signupInputs[1].value.trim();
+  const password = signupInputs[2].value;
+  const invite_code = signupInputs[3].value.trim();
+
+  if (!username || !email || !password || !invite_code) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  if (password.length < 8) {
+    alert("Password must be at least 8 characters");
+    return;
+  }
+
+  signupButton.disabled = true;
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/functions/v1/register-user",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({
+          username,
+          email,
+          password,
+          invite_code
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || result.error) {
+      throw new Error(result.error || "Registration failed");
+    }
+
+    const { error: loginError } =
+      await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (loginError) {
+      alert("Account created. Please login manually: " + loginError.message);
+      return;
+    }
+
+    alert("Zenvyra account created successfully!");
+
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    signupButton.disabled = false;
+  }
+};
+</script>
+;
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// LOGIN
+const loginSection = document.querySelector("#login");
+const loginInputs = loginSection.querySelectorAll("input");
+const loginButton = loginSection.querySelector("button");
+
+loginButton.onclick = async () => {
+  const email = loginInputs[0].value.trim();
+  const password = loginInputs[1].value;
+
+  if (!email || !password) {
+    alert("Enter email and password");
+    return;
+  }
+
+  loginButton.disabled = true;
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  loginButton.disabled = false;
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert("Welcome to Zenvyra!");
+  console.log("Logged in:", data.user.id);
+};
+
+// SIGNUP
+const signupSection = document.querySelector("#signup");
+const signupInputs = signupSection.querySelectorAll("input");
+const signupButton = signupSection.querySelector("button");
+
+signupButton.onclick = async () => {
+  const username = signupInputs[0].value.trim();
+  const email = signupInputs[1].value.trim();
+  const password = signupInputs[2].value;
+  const invite_code = signupInputs[3].value.trim();
+
+  if (!username || !email || !password || !invite_code) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  if (password.length < 8) {
+    alert("Password must be at least 8 characters");
+    return;
+  }
+
+  signupButton.disabled = true;
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/functions/v1/register-user",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({
+          username,
+          email,
+          password,
+          invite_code
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || result.error) {
+      throw new Error(result.error || "Registration failed");
+    }
+
+    const { error: loginError } =
+      await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (loginError) {
+      alert("Account created. Please login manually: " + loginError.message);
+      return;
+    }
+
+    alert("Zenvyra account created successfully!");
+
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    signupButton.disabled = false;
+  }
+};
+</script>
 </body>
 </html>
