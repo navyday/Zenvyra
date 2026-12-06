@@ -1,146 +1,41 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zenvyra — Private Connections</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{
-  background:#090909;
-  color:#f5f0e6;
-  font-family:Arial,sans-serif;
-}
-nav{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:25px 8%;
-  border-bottom:1px solid #29241b;
-}
-.logo{
-  color:#d6b46a;
-  font-size:27px;
-  font-weight:bold;
-  letter-spacing:3px;
-}
-nav a{
-  color:#eee;
-  text-decoration:none;
-  margin-left:25px;
-}
-.btn{
-  background:#c9a45b;
-  color:#090909;
-  border:0;
-  padding:13px 23px;
-  border-radius:5px;
-  font-weight:bold;
-  cursor:pointer;
-  text-decoration:none;
-  display:inline-block;
-}
-.hero{
-  min-height:75vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:50px 20px;
-}
-.tag{
-  color:#c9a45b;
-  letter-spacing:4px;
-  font-size:12px;
-  margin-bottom:25px;
-}
-h1{
-  font-size:clamp(45px,9vw,85px);
-  letter-spacing:5px;
-  margin-bottom:20px;
-}
-h1 span{color:#c9a45b}
-.hero p{
-  color:#aaa;
-  max-width:550px;
-  line-height:1.8;
-  margin-bottom:32px;
-}
-.buttons{
-  display:flex;
-  gap:15px;
-  flex-wrap:wrap;
-  justify-content:center;
-}
-.secondary{
-  border:1px solid #c9a45b;
-  color:#c9a45b;
-  padding:13px 23px;
-  text-decoration:none;
-  border-radius:5px;
-}
-.section{
-  padding:70px 8%;
-  text-align:center;
-}
-.section h2{
-  font-size:32px;
-  margin-bottom:15px;
-}
-.section h2 span{color:#c9a45b}
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-  margin-top:40px;
-}
-.card{
-  border:1px solid #302a20;
-  background:#111;
-  padding:30px 20px;
-  border-radius:10px;
-}
-.card h3{
-  color:#c9a45b;
-  margin-bottom:15px;
-}
-.card p{
-  color:#999;
-  line-height:1.7;
-}
-.access{
-  max-width:420px;
-  margin:30px auto;
-  padding:30px;
-  background:#111;
-  border:1px solid #383021;
-  border-radius:10px;
-}
-.access input{
-  width:100%;
-  padding:14px;
-  margin:9px 0;
-  background:#090909;
-  border:1px solid #39342b;
-  border-radius:5px;
-  color:white;
-}
+body{background:#090909;color:#f5f0e6;font-family:Arial,sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;border-bottom:1px solid #29241b}
+.logo{color:#d6b46a;font-size:27px;font-weight:bold;letter-spacing:3px}
+nav a{color:#eee;text-decoration:none;margin-left:20px}
+.btn{background:#c9a45b;color:#090909;border:0;padding:14px 23px;border-radius:5px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.hero{min-height:65vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:50px 20px}
+.tag{color:#c9a45b;letter-spacing:4px;font-size:12px;margin-bottom:25px}
+h1{font-size:clamp(40px,9vw,80px);letter-spacing:4px;margin-bottom:20px}
+h1 span,h2 span{color:#c9a45b}
+.hero p{color:#aaa;max-width:550px;line-height:1.8;margin-bottom:30px}
+.buttons{display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
+.secondary{border:1px solid #c9a45b;color:#c9a45b;padding:13px 23px;text-decoration:none;border-radius:5px}
+.section{padding:60px 8%;text-align:center}
+.section h2{font-size:32px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:35px}
+.card,.access{background:#111;border:1px solid #383021;border-radius:10px;padding:28px 20px}
+.card h3{color:#c9a45b;margin-bottom:12px}
+.card p{color:#999;line-height:1.7}
+.access{max-width:420px;margin:25px auto}
+.access h3{margin-bottom:15px}
+.access input{width:100%;padding:14px;margin:8px 0;background:#090909;border:1px solid #39342b;border-radius:5px;color:white}
 .access button{width:100%;margin-top:12px}
-footer{
-  text-align:center;
-  padding:30px;
-  border-top:1px solid #29241b;
-  color:#777;
-}
-@media(max-width:600px){
-  nav{padding:20px 5%}
-  nav a{margin-left:10px;font-size:13px}
-  .logo{font-size:20px}
-}
+button:disabled{opacity:.6}
+#status{color:#c9a45b;margin-top:15px;overflow-wrap:anywhere}
+footer{text-align:center;padding:30px;border-top:1px solid #29241b;color:#777}
+@media(max-width:600px){nav{padding:20px 5%}.logo{font-size:20px}nav a{margin-left:10px;font-size:13px}}
 </style>
 </head>
+
 <body>
 
 <nav>
@@ -154,11 +49,7 @@ footer{
 <section class="hero" id="home">
   <div class="tag">EXCLUSIVE • PRIVATE • PERSONAL</div>
   <h1>WELCOME TO <span>ZENVYRA</span></h1>
-  <p>
-    A private space for meaningful connections.
-    Connect with people, share conversations
-    and experience privacy in a different way.
-  </p>
+  <p>A private space for meaningful connections. Connect with people, share conversations and experience privacy in a different way.</p>
   <div class="buttons">
     <a href="#signup" class="btn">JOIN ZENVYRA</a>
     <a href="#login" class="secondary">SIGN IN</a>
@@ -168,20 +59,10 @@ footer{
 <section class="section">
   <h2>More Than Just <span>Messaging</span></h2>
   <p style="color:#999">Your conversations. Your privacy. Your space.</p>
-
   <div class="cards">
-    <div class="card">
-      <h3>Private Space</h3>
-      <p>A personal environment for private conversations.</p>
-    </div>
-    <div class="card">
-      <h3>Exclusive Access</h3>
-      <p>Join through an invitation-only registration system.</p>
-    </div>
-    <div class="card">
-      <h3>Real Connections</h3>
-      <p>Focus on conversations that actually matter.</p>
-    </div>
+    <div class="card"><h3>Private Space</h3><p>A personal environment for private conversations.</p></div>
+    <div class="card"><h3>Exclusive Access</h3><p>Join through an invitation-only registration system.</p></div>
+    <div class="card"><h3>Real Connections</h3><p>Focus on conversations that actually matter.</p></div>
   </div>
 </section>
 
@@ -189,9 +70,11 @@ footer{
   <h2>Welcome <span>Back</span></h2>
   <div class="access">
     <h3>Member Login</h3>
-    <input type="email" placeholder="Email address">
-    <input type="password" placeholder="Password">
-    <button class="btn" onclick="alert('Login system will be connected next.')">SIGN IN</button>
+    <form id="loginForm">
+      <input id="loginEmail" type="email" placeholder="Email address" required>
+      <input id="loginPassword" type="password" placeholder="Password" required>
+      <button class="btn" id="loginButton" type="submit">SIGN IN</button>
+    </form>
   </div>
 </section>
 
@@ -199,12 +82,20 @@ footer{
   <h2>Get <span>Invited</span></h2>
   <div class="access">
     <h3>Create Your Account</h3>
-    <input type="text" placeholder="Username">
-    <input type="email" placeholder="Email address">
-    <input type="password" placeholder="Password">
-    <input type="text" placeholder="Invitation code">
-    <button class="btn" onclick="alert('Registration system will be connected next.')">CREATE ACCOUNT</button>
+    <form id="signupForm">
+      <input id="signupUsername" type="text" placeholder="Username" required>
+      <input id="signupEmail" type="email" placeholder="Email address" required>
+      <input id="signupPassword" type="password" placeholder="Password (minimum 8 characters)" required>
+      <input id="inviteCode" type="text" placeholder="Invitation code" required>
+      <button class="btn" id="signupButton" type="submit">CREATE ACCOUNT</button>
+    </form>
   </div>
+</section>
+
+<section class="section">
+  <h2>Account <span>Status</span></h2>
+  <p id="status">Checking account...</p>
+  <button class="btn" id="logoutButton" type="button" hidden>LOG OUT</button>
 </section>
 
 <footer>
@@ -212,7 +103,6 @@ footer{
   <p style="margin-top:10px">PRIVATE CONNECTIONS. REAL CONVERSATIONS.</p>
 </footer>
 
-<!-- Supabase Connection -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -224,71 +114,78 @@ const supabase = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-// LOGIN
-const loginSection = document.querySelector("#login");
-const loginInputs = loginSection.querySelectorAll("input");
-const loginButton = loginSection.querySelector("button");
+const statusText = document.getElementById("status");
+const logoutButton = document.getElementById("logoutButton");
 
-loginButton.onclick = async () => {
-  const email = loginInputs[0].value.trim();
-  const password = loginInputs[1].value;
+async function updateStatus(){
+  const {data,error} = await supabase.auth.getUser();
 
-  if (!email || !password) {
-    alert("Enter email and password");
+  if(error || !data.user){
+    statusText.textContent = "Not logged in";
+    logoutButton.hidden = true;
     return;
   }
 
-  loginButton.disabled = true;
+  statusText.textContent = "Logged in: " + data.user.email;
+  logoutButton.hidden = false;
+}
 
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password
-  });
+document.getElementById("loginForm").addEventListener("submit",async function(e){
+  e.preventDefault();
 
-  loginButton.disabled = false;
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  button.textContent = "PLEASE WAIT...";
 
-  if (error) {
-    alert(error.message);
-    return;
+  try{
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const {data,error} = await supabase.auth.signInWithPassword({
+      email,password
+    });
+
+    if(error) throw error;
+
+    alert("Welcome to Zenvyra!");
+    await updateStatus();
+
+  }catch(error){
+    alert("Login error: " + error.message);
+  }finally{
+    button.disabled = false;
+    button.textContent = "SIGN IN";
   }
+});
 
-  alert("Welcome to Zenvyra!");
-  console.log("Logged in:", data.user.id);
-};
+document.getElementById("signupForm").addEventListener("submit",async function(e){
+  e.preventDefault();
 
-// SIGNUP
-const signupSection = document.querySelector("#signup");
-const signupInputs = signupSection.querySelectorAll("input");
-const signupButton = signupSection.querySelector("button");
+  const button = document.getElementById("signupButton");
 
-signupButton.onclick = async () => {
-  const username = signupInputs[0].value.trim();
-  const email = signupInputs[1].value.trim();
-  const password = signupInputs[2].value;
-  const invite_code = signupInputs[3].value.trim();
+  const username = document.getElementById("signupUsername").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+  const invite_code = document.getElementById("inviteCode").value.trim();
 
-  if (!username || !email || !password || !invite_code) {
-    alert("Please fill all fields");
-    return;
-  }
-
-  if (password.length < 8) {
+  if(password.length < 8){
     alert("Password must be at least 8 characters");
     return;
   }
 
-  signupButton.disabled = true;
+  button.disabled = true;
+  button.textContent = "CREATING ACCOUNT...";
 
-  try {
+  try{
     const response = await fetch(
       SUPABASE_URL + "/functions/v1/register-user",
       {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_KEY
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "apikey":SUPABASE_KEY
         },
-        body: JSON.stringify({
+        body:JSON.stringify({
           username,
           email,
           password,
@@ -299,135 +196,41 @@ signupButton.onclick = async () => {
 
     const result = await response.json();
 
-    if (!response.ok || result.error) {
+    if(!response.ok || result.error){
       throw new Error(result.error || "Registration failed");
     }
 
-    const { error: loginError } =
-      await supabase.auth.signInWithPassword({
-        email,
-        password
-      });
+    const {error:loginError} = await supabase.auth.signInWithPassword({
+      email,password
+    });
 
-    if (loginError) {
-      alert("Account created. Please login manually: " + loginError.message);
-      return;
-    }
+    if(loginError) throw loginError;
 
     alert("Zenvyra account created successfully!");
+    await updateStatus();
 
-  } catch (error) {
-    alert(error.message);
-  } finally {
-    signupButton.disabled = false;
+  }catch(error){
+    alert("Signup error: " + error.message);
+  }finally{
+    button.disabled = false;
+    button.textContent = "CREATE ACCOUNT";
   }
-};
+});
+
+logoutButton.addEventListener("click",async function(){
+  const {error} = await supabase.auth.signOut();
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  await updateStatus();
+  alert("Logged out successfully");
+});
+
+updateStatus();
 </script>
-;
 
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-// LOGIN
-const loginSection = document.querySelector("#login");
-const loginInputs = loginSection.querySelectorAll("input");
-const loginButton = loginSection.querySelector("button");
-
-loginButton.onclick = async () => {
-  const email = loginInputs[0].value.trim();
-  const password = loginInputs[1].value;
-
-  if (!email || !password) {
-    alert("Enter email and password");
-    return;
-  }
-
-  loginButton.disabled = true;
-
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  loginButton.disabled = false;
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  alert("Welcome to Zenvyra!");
-  console.log("Logged in:", data.user.id);
-};
-
-// SIGNUP
-const signupSection = document.querySelector("#signup");
-const signupInputs = signupSection.querySelectorAll("input");
-const signupButton = signupSection.querySelector("button");
-
-signupButton.onclick = async () => {
-  const username = signupInputs[0].value.trim();
-  const email = signupInputs[1].value.trim();
-  const password = signupInputs[2].value;
-  const invite_code = signupInputs[3].value.trim();
-
-  if (!username || !email || !password || !invite_code) {
-    alert("Please fill all fields");
-    return;
-  }
-
-  if (password.length < 8) {
-    alert("Password must be at least 8 characters");
-    return;
-  }
-
-  signupButton.disabled = true;
-
-  try {
-    const response = await fetch(
-      SUPABASE_URL + "/functions/v1/register-user",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_KEY
-        },
-        body: JSON.stringify({
-          username,
-          email,
-          password,
-          invite_code
-        })
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok || result.error) {
-      throw new Error(result.error || "Registration failed");
-    }
-
-    const { error: loginError } =
-      await supabase.auth.signInWithPassword({
-        email,
-        password
-      });
-
-    if (loginError) {
-      alert("Account created. Please login manually: " + loginError.message);
-      return;
-    }
-
-    alert("Zenvyra account created successfully!");
-
-  } catch (error) {
-    alert(error.message);
-  } finally {
-    signupButton.disabled = false;
-  }
-};
-</script>
 </body>
 </html>
