@@ -117,7 +117,7 @@ const supabase = window.supabase.createClient(
 
 const statusText = document.getElementById("status");
 const logoutButton = document.getElementById("logoutButton");
-
+alert("Supabase library: " + typeof window.supabase);
 async function updateStatus(){
   const {data,error} = await supabase.auth.getUser();
 
