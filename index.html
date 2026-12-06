@@ -110,7 +110,15 @@ footer{text-align:center;padding:30px;border-top:1px solid #29241b;color:#777}
 const SUPABASE_URL = "https://ptzludhfvwhldpcewzfn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_trbTVPK8hNVCz_oYhTYjMg_rNvCJ2MD";
 
-const supabase = window.supabase.createClient(
+let supabase;
+
+if (!window.supabase || !window.supabase.createClient) {
+  document.getElementById("status").textContent =
+    "ERROR: Supabase library failed to load.";
+  throw new Error("Supabase library not loaded");
+}
+
+supabase = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
