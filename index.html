@@ -34,6 +34,137 @@ button:disabled{opacity:.6}
 #status{color:#c9a45b;margin-top:15px;overflow-wrap:anywhere}
 footer{text-align:center;padding:30px;border-top:1px solid #29241b;color:#777}
 @media(max-width:600px){nav{padding:20px 5%}.logo{font-size:20px}nav a{margin-left:10px;font-size:13px}}
+  
+/* ZENVYRA CHAT DASHBOARD */
+
+#dashboard {
+  display: none;
+  min-height: 100vh;
+  height: 100vh;
+  background: #090909;
+  color: #f5f0e6;
+  padding: 18px;
+  flex-direction: column;
+}
+
+#dashboard h2 {
+  color: #d6b46a;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+#dashboard h3 {
+  margin-bottom: 18px;
+  font-size: 19px;
+}
+
+#userSearch {
+  width: 100%;
+  padding: 15px;
+  background: #181818;
+  border: 1px solid #49402e;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 15px;
+}
+
+#searchResults,
+#chatList {
+  width: 100%;
+  color: #ddd;
+}
+
+#chatList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+#dashboard[hidden] {
+  display: none !important;
+}
+  
+/* ZENVYRA CHAT INTERFACE */
+
+#dashboard:not([hidden]) {
+  display: flex;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #383021;
+}
+
+.chat-header button {
+  background: #c9a45b;
+  color: #090909;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 15px;
+  font-weight: bold;
+}
+
+.chat-search {
+  padding: 15px 0;
+}
+
+#searchResults {
+  color: #ddd;
+}
+
+#chatMessages {
+  flex: 1;
+  min-height: 200px;
+  overflow-y: auto;
+  padding: 20px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.welcome-message {
+  margin: auto;
+  text-align: center;
+  color: #c9a45b;
+}
+
+.welcome-message p {
+  color: #999;
+  margin-top: 10px;
+}
+
+.message-box {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid #383021;
+}
+
+.message-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 25px;
+  border: 1px solid #49402e;
+  background: #181818;
+  color: white;
+}
+
+.message-box button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #c9a45b;
+  color: #090909;
+  font-size: 22px;
+}
+  
 </style>
 </head>
 
@@ -242,19 +373,28 @@ logoutButton.addEventListener("click",async function(){
 updateStatus();
 </script>
   <section id="dashboard" hidden>
-  <h2>Welcome to Zenvyra</h2>
-  <h3>Messages</h3>
+  
+  <header class="chat-header">
+    <div class="logo">ZENVYRA</div>
+    <button id="newChatButton" type="button">+ New Chat</button>
+  </header>
 
-  <input
-    id="userSearch"
-    type="text"
-    placeholder="Search username..."
-  >
-
-  <div id="searchResults"></div>
-  <div id="chatList">
-    <p>No conversations yet.</p>
+  <div class="chat-search">
+    <input id="userSearch" type="text" placeholder="Search username...">
+    <div id="searchResults"></div>
   </div>
+
+  <main id="chatMessages">
+    <div class="welcome-message">
+      <h2>Welcome to Zenvyra</h2>
+      <p>Your private conversations start here.</p>
+    </div>
+  </main>
+
+  <form id="messageForm" class="message-box">
+    <input id="messageInput" type="text" placeholder="Write a message..." required>
+    <button type="submit" id="sendButton">➤</button>
+  </form>
   </section>
 
 </body>
